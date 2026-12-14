@@ -210,9 +210,9 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 **Environments.** `options.Environment` selects the target environment (`src/Airtable/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | Airtable API v0 production server |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | Airtable API v0 production server |
 
 **2 server groups.** Base-URL templates and override points (`options.Server.…`):
 
