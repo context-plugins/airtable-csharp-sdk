@@ -13,6 +13,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `CreateScimUser(CreateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ScimUser`
+- **Result**: `Task<ApiResult<ScimUser, CreateScimUserError>> CreateScimUserAsResult(CreateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateScimUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [400, 401, 403, 409, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `DeleteScimUser(DeleteScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteScimUserError>> DeleteScimUserAsResult(DeleteScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteScimUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `GetScimUser(GetScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`
 - **Returns**: `ScimUser`
+- **Result**: `Task<ApiResult<ScimUser, GetScimUserError>> GetScimUserAsResult(GetScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetScimUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `ListScimUsers(ListScimUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `filter` ← `Filter`, `startIndex` ← `StartIndex`, `count` ← `Count`
 - **Returns**: `ScimUserListResponse`
+- **Result**: `Task<ApiResult<ScimUserListResponse, ListScimUsersError>> ListScimUsersAsResult(ListScimUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListScimUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `ReplaceScimUser(ReplaceScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `Body`
 - **Returns**: `ScimUser`
+- **Result**: `Task<ApiResult<ScimUser, ReplaceScimUserError>> ReplaceScimUserAsResult(ReplaceScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReplaceScimUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +104,7 @@ Accessor: `client.Users` · Source: `src/Airtable/Api/Users.cs` · 6 operations
 - **Signature**: `UpdateScimUser(UpdateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `Body`
 - **Returns**: `ScimUser`
+- **Result**: `Task<ApiResult<ScimUser, UpdateScimUserError>> UpdateScimUserAsResult(UpdateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateScimUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScimError([NotNullWhen(true)] out ScimError? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

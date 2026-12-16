@@ -12,6 +12,7 @@ Accessor: `client.Fields` · Source: `src/Airtable/Api/Fields.cs` · 2 operation
 - **Signature**: `CreateField(CreateFieldOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableId`, `Body`
 - **Returns**: `FieldSchema`
+- **Result**: `Task<ApiResult<FieldSchema, CreateFieldError>> CreateFieldAsResult(CreateFieldOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Fields` · Source: `src/Airtable/Api/Fields.cs` · 2 operation
 - **Signature**: `UpdateField(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableId`, `FieldId`, `Body`
 - **Returns**: `FieldSchema`
+- **Result**: `Task<ApiResult<FieldSchema, UpdateFieldError>> UpdateFieldAsResult(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

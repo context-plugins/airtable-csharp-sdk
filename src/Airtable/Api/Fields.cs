@@ -57,6 +57,32 @@ public sealed class Fields
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a Field in a Table
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldSchema"/> of <see cref="CreateFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new field in the specified table. The field must include a name and type. Some field types (like singleSelect, multipleSelects) accept additional options for configuration. Note that formula and some computed field types cannot be created via the API.
+    /// </remarks>
+    public Task<ApiResult<FieldSchema, CreateFieldError>> CreateFieldAsResult(CreateFieldOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/meta/bases/{baseId}/tables/{tableId}/fields"),
+            [new TemplateParam("baseId", request.BaseId), new TemplateParam("tableId", request.TableId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FieldSchema>(),
+            CreateFieldError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Update a Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,36 @@ public sealed class Fields
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/meta/bases/{baseId}/tables/{tableId}/fields/{fieldId}"),
+            [
+                new TemplateParam("baseId", request.BaseId),
+                new TemplateParam("tableId", request.TableId),
+                new TemplateParam("fieldId", request.FieldId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FieldSchema>(),
+            UpdateFieldError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Update a Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldSchema"/> of <see cref="UpdateFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the name, description, or configuration options of an existing field. Only the provided properties will be modified. Not all field properties can be updated after creation.
+    /// </remarks>
+    public Task<ApiResult<FieldSchema, UpdateFieldError>> UpdateFieldAsResult(UpdateFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/meta/bases/{baseId}/tables/{tableId}/fields/{fieldId}"),
             [
                 new TemplateParam("baseId", request.BaseId),

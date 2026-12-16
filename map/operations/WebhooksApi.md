@@ -12,6 +12,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Airtable/Api/WebhooksApi.cs` · 5
 - **Signature**: `CreateWebhook(CreateWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `Body`
 - **Returns**: `WebhookCreateResponse`
+- **Result**: `Task<ApiResult<WebhookCreateResponse, CreateWebhookError>> CreateWebhookAsResult(CreateWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Airtable/Api/WebhooksApi.cs` · 5
 - **Signature**: `DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `WebhookId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteWebhookError>> DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Airtable/Api/WebhooksApi.cs` · 5
   - required: `BaseId`, `WebhookId`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`
 - **Returns**: `WebhookPayloadList`
+- **Result**: `Task<ApiResult<WebhookPayloadList, ListWebhookPayloadsError>> ListWebhookPayloadsAsResult(ListWebhookPayloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookPayloadsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Airtable/Api/WebhooksApi.cs` · 5
 - **Signature**: `ListWebhooks(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`
 - **Returns**: `BasesWebhooksResponse`
+- **Result**: `Task<ApiResult<BasesWebhooksResponse, ListWebhooksError>> ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhooksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Airtable/Api/WebhooksApi.cs` · 5
 - **Signature**: `RefreshWebhook(RefreshWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `WebhookId`
 - **Returns**: `BasesWebhooksRefreshResponse`
+- **Result**: `Task<ApiResult<BasesWebhooksRefreshResponse, RefreshWebhookError>> RefreshWebhookAsResult(RefreshWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefreshWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

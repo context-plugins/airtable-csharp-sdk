@@ -12,6 +12,7 @@ Accessor: `client.Comments` · Source: `src/Airtable/Api/Comments.cs` · 4 opera
 - **Signature**: `CreateComment(CreateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`, `Body`
 - **Returns**: `Comment`
+- **Result**: `Task<ApiResult<Comment, CreateCommentError>> CreateCommentAsResult(CreateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Comments` · Source: `src/Airtable/Api/Comments.cs` · 4 opera
 - **Signature**: `DeleteComment(DeleteCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`, `CommentId`
 - **Returns**: `RecordIdCommentsCommentIdResponse`
+- **Result**: `Task<ApiResult<RecordIdCommentsCommentIdResponse, DeleteCommentError>> DeleteCommentAsResult(DeleteCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Comments` · Source: `src/Airtable/Api/Comments.cs` · 4 opera
   - required: `BaseId`, `TableIdOrName`, `RecordId`
 - **Query params (wire ← C#)**: `offset` ← `Offset`, `pageSize` ← `PageSize`
 - **Returns**: `CommentList`
+- **Result**: `Task<ApiResult<CommentList, ListCommentsError>> ListCommentsAsResult(ListCommentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCommentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Comments` · Source: `src/Airtable/Api/Comments.cs` · 4 opera
 - **Signature**: `UpdateComment(UpdateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`, `CommentId`, `Body`
 - **Returns**: `Comment`
+- **Result**: `Task<ApiResult<Comment, UpdateCommentError>> UpdateCommentAsResult(UpdateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

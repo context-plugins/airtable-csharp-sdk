@@ -12,6 +12,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
 - **Signature**: `CreateRecords(CreateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `Body`
 - **Returns**: `ResponseModel`
+- **Result**: `Task<ApiResult<ResponseModel, CreateRecordsError>> CreateRecordsAsResult(CreateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
 - **Signature**: `DeleteRecord(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`
 - **Returns**: `RecordDeleted`
+- **Result**: `Task<ApiResult<RecordDeleted, DeleteRecordError>> DeleteRecordAsResult(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
   - required: `BaseId`, `TableIdOrName`, `RecordId`
 - **Query params (wire ← C#)**: `returnFieldsByFieldId` ← `ReturnFieldsByFieldId`
 - **Returns**: `Record`
+- **Result**: `Task<ApiResult<Record, GetRecordError>> GetRecordAsResult(GetRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
   - required: `BaseId`, `TableIdOrName`
 - **Query params (wire ← C#)**: `fields[]` ← `Fields`, `filterByFormula` ← `FilterByFormula`, `maxRecords` ← `MaxRecords`, `pageSize` ← `PageSize`, `sort` ← `Sort`, `view` ← `View`, `cellFormat` ← `CellFormat`, `timeZone` ← `TimeZone`, `userLocale` ← `UserLocale`, `returnFieldsByFieldId` ← `ReturnFieldsByFieldId`, `offset` ← `Offset`
 - **Returns**: `RecordList`
+- **Result**: `Task<ApiResult<RecordList, ListRecordsError>> ListRecordsAsResult(ListRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
 - **Signature**: `ReplaceRecord(ReplaceRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`, `Body`
 - **Returns**: `Record`
+- **Result**: `Task<ApiResult<Record, ReplaceRecordError>> ReplaceRecordAsResult(ReplaceRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReplaceRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +103,7 @@ Accessor: `client.Records` · Source: `src/Airtable/Api/Records.cs` · 6 operati
 - **Signature**: `UpdateRecord(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableIdOrName`, `RecordId`, `Body`
 - **Returns**: `Record`
+- **Result**: `Task<ApiResult<Record, UpdateRecordError>> UpdateRecordAsResult(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

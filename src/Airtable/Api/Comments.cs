@@ -61,6 +61,36 @@ public sealed class Comments
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a Comment on a Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Comment"/> of <see cref="CreateCommentError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new comment on the specified record. Comments can include user mentions using the @[usrXXXXXXXX] syntax. Requires OAuth authentication with the comment:write scope.
+    /// </remarks>
+    public Task<ApiResult<Comment, CreateCommentError>> CreateCommentAsResult(CreateCommentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments"),
+            [
+                new TemplateParam("baseId", request.BaseId),
+                new TemplateParam("tableIdOrName", request.TableIdOrName),
+                new TemplateParam("recordId", request.RecordId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Comment>(),
+            CreateCommentError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Delete a Comment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -75,6 +105,37 @@ public sealed class Comments
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments/{commentId}"),
+            [
+                new TemplateParam("baseId", request.BaseId),
+                new TemplateParam("tableIdOrName", request.TableIdOrName),
+                new TemplateParam("recordId", request.RecordId),
+                new TemplateParam("commentId", request.CommentId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordIdCommentsCommentIdResponse>(),
+            DeleteCommentError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Delete a Comment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordIdCommentsCommentIdResponse"/> of <see cref="DeleteCommentError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a comment from a record. Only the author of the comment can delete it.
+    /// </remarks>
+    public Task<ApiResult<RecordIdCommentsCommentIdResponse, DeleteCommentError>> DeleteCommentAsResult(DeleteCommentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments/{commentId}"),
             [
                 new TemplateParam("baseId", request.BaseId),
@@ -124,6 +185,36 @@ public sealed class Comments
             cancellationToken);
 
     /// <summary>
+    /// Airtable List Comments on a Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CommentList"/> of <see cref="ListCommentsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a paginated list of comments on the specified record. Comments are returned in reverse chronological order.
+    /// </remarks>
+    public Task<ApiResult<CommentList, ListCommentsError>> ListCommentsAsResult(ListCommentsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments"),
+            [
+                new TemplateParam("baseId", request.BaseId),
+                new TemplateParam("tableIdOrName", request.TableIdOrName),
+                new TemplateParam("recordId", request.RecordId),
+            ],
+            [new Param("offset", request.Offset), new Param("pageSize", request.PageSize)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CommentList>(),
+            ListCommentsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Update a Comment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -138,6 +229,37 @@ public sealed class Comments
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments/{commentId}"),
+            [
+                new TemplateParam("baseId", request.BaseId),
+                new TemplateParam("tableIdOrName", request.TableIdOrName),
+                new TemplateParam("recordId", request.RecordId),
+                new TemplateParam("commentId", request.CommentId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Comment>(),
+            UpdateCommentError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Update a Comment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Comment"/> of <see cref="UpdateCommentError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the text of an existing comment on a record. Only the author of the comment can update it.
+    /// </remarks>
+    public Task<ApiResult<Comment, UpdateCommentError>> UpdateCommentAsResult(UpdateCommentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/{baseId}/{tableIdOrName}/{recordId}/comments/{commentId}"),
             [
                 new TemplateParam("baseId", request.BaseId),

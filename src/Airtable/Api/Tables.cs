@@ -57,6 +57,32 @@ public sealed class Tables
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a Table in a Base
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TableSchema"/> of <see cref="CreateTableError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new table within the specified base. The table must include a name and at least one field definition. Optionally include a description for the table.
+    /// </remarks>
+    public Task<ApiResult<TableSchema, CreateTableError>> CreateTableAsResult(CreateTableOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/meta/bases/{baseId}/tables"),
+            [new TemplateParam("baseId", request.BaseId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TableSchema>(),
+            CreateTableError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Update a Table
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,32 @@ public sealed class Tables
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/meta/bases/{baseId}/tables/{tableId}"),
+            [new TemplateParam("baseId", request.BaseId), new TemplateParam("tableId", request.TableId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TableSchema>(),
+            UpdateTableError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Update a Table
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TableSchema"/> of <see cref="UpdateTableError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the name and/or description of an existing table. Only the provided fields will be modified.
+    /// </remarks>
+    public Task<ApiResult<TableSchema, UpdateTableError>> UpdateTableAsResult(UpdateTableRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/meta/bases/{baseId}/tables/{tableId}"),
             [new TemplateParam("baseId", request.BaseId), new TemplateParam("tableId", request.TableId)],
             [],

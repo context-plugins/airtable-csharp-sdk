@@ -12,6 +12,7 @@ Accessor: `client.Tables` · Source: `src/Airtable/Api/Tables.cs` · 2 operation
 - **Signature**: `CreateTable(CreateTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `Body`
 - **Returns**: `TableSchema`
+- **Result**: `Task<ApiResult<TableSchema, CreateTableError>> CreateTableAsResult(CreateTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTableError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Tables` · Source: `src/Airtable/Api/Tables.cs` · 2 operation
 - **Signature**: `UpdateTable(UpdateTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BaseId`, `TableId`, `Body`
 - **Returns**: `TableSchema`
+- **Result**: `Task<ApiResult<TableSchema, UpdateTableError>> UpdateTableAsResult(UpdateTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTableError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

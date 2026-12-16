@@ -57,6 +57,32 @@ public sealed class Groups
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a SCIM Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimGroup"/> of <see cref="CreateScimGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new SCIM group in the enterprise account. Groups can contain user members and are used for access management.
+    /// </remarks>
+    public Task<ApiResult<ScimGroup, CreateScimGroupError>> CreateScimGroupAsResult(CreateScimGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Groups"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimGroup>(),
+            CreateScimGroupError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Delete a SCIM Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -84,6 +110,32 @@ public sealed class Groups
             cancellationToken);
 
     /// <summary>
+    /// Airtable Delete a SCIM Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteScimGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Permanently deletes a SCIM group from the enterprise account. Members are not deleted but are removed from the group.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteScimGroupError>> DeleteScimGroupAsResult(DeleteScimGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
+            [new TemplateParam("groupId", request.GroupId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteScimGroupError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Get a SCIM Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +150,32 @@ public sealed class Groups
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
+            [new TemplateParam("groupId", request.GroupId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ScimGroup>(),
+            GetScimGroupError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Get a SCIM Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimGroup"/> of <see cref="GetScimGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a single SCIM group resource by its unique identifier, including its member list.
+    /// </remarks>
+    public Task<ApiResult<ScimGroup, GetScimGroupError>> GetScimGroupAsResult(GetScimGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
             [new TemplateParam("groupId", request.GroupId)],
             [],
@@ -142,6 +220,36 @@ public sealed class Groups
             cancellationToken);
 
     /// <summary>
+    /// Airtable List SCIM Groups
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimGroupListResponse"/> of <see cref="ListScimGroupsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a paginated list of SCIM group resources. Supports filtering by group display name and pagination using startIndex and count.
+    /// </remarks>
+    public Task<ApiResult<ScimGroupListResponse, ListScimGroupsError>> ListScimGroupsAsResult(ListScimGroupsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Groups"),
+            [],
+            [
+                new Param("filter", request.Filter),
+                new Param("startIndex", request.StartIndex),
+                new Param("count", request.Count),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ScimGroupListResponse>(),
+            ListScimGroupsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Replace a SCIM Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -169,6 +277,32 @@ public sealed class Groups
             cancellationToken);
 
     /// <summary>
+    /// Airtable Replace a SCIM Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimGroup"/> of <see cref="ReplaceScimGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Replaces a SCIM group resource entirely with the provided data. The complete member list must be included in the request.
+    /// </remarks>
+    public Task<ApiResult<ScimGroup, ReplaceScimGroupError>> ReplaceScimGroupAsResult(ReplaceScimGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
+            [new TemplateParam("groupId", request.GroupId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimGroup>(),
+            ReplaceScimGroupError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Update a SCIM Group (partial)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -183,6 +317,32 @@ public sealed class Groups
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
+            [new TemplateParam("groupId", request.GroupId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimGroup>(),
+            UpdateScimGroupError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Update a SCIM Group (partial)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimGroup"/> of <see cref="UpdateScimGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Partially updates a SCIM group resource using SCIM PATCH operations. Commonly used to add or remove members from the group without replacing the entire resource.
+    /// </remarks>
+    public Task<ApiResult<ScimGroup, UpdateScimGroupError>> UpdateScimGroupAsResult(UpdateScimGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAirtableScimGroupsApi("/Groups/{groupId}"),
             [new TemplateParam("groupId", request.GroupId)],
             [],

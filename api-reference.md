@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -63,6 +63,44 @@ catch (ApiException<CreateBaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bases.CreateBaseAsResult(new CreateBaseOperationRequest
+{
+    Body = new CreateBaseRequest
+    {
+        Name = "some example string",
+        WorkspaceId = "some example string",
+        Tables = [
+            new Table
+            {
+                Name = "some example string",
+                Fields = [new CreateFieldRequest { Name = "some example string", Type = "some example string" }],
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BaseSchema
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -81,6 +119,8 @@ catch (ApiException<CreateBaseError> ex)
 **OnSuccess**: <code>[BaseSchema](src/Airtable/Models/BaseSchema.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateBaseError](src/Airtable/Errors/CreateBaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BaseSchema, CreateBaseError&gt;&gt; CreateBaseAsResult(CreateBaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -129,6 +169,30 @@ catch (ApiException<GetBaseSchemaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bases.GetBaseSchemaAsResult(new GetBaseSchemaRequest { BaseId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MetaBasesTablesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -147,6 +211,8 @@ catch (ApiException<GetBaseSchemaError> ex)
 **OnSuccess**: <code>[MetaBasesTablesResponse](src/Airtable/Models/MetaBasesTablesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[GetBaseSchemaError](src/Airtable/Errors/GetBaseSchemaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MetaBasesTablesResponse, GetBaseSchemaError&gt;&gt; GetBaseSchemaAsResult(GetBaseSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -195,6 +261,30 @@ catch (ApiException<ListBasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bases.ListBasesAsResult(new ListBasesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BaseList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -213,6 +303,8 @@ catch (ApiException<ListBasesError> ex)
 **OnSuccess**: <code>[BaseList](src/Airtable/Models/BaseList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListBasesError](src/Airtable/Errors/ListBasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BaseList, ListBasesError&gt;&gt; ListBasesAsResult(ListBasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -261,6 +353,30 @@ catch (ApiException<WhoamiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bases.WhoamiAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MetaWhoamiResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -269,6 +385,8 @@ catch (ApiException<WhoamiError> ex)
 **OnSuccess**: <code>[MetaWhoamiResponse](src/Airtable/Models/MetaWhoamiResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[WhoamiError](src/Airtable/Errors/WhoamiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MetaWhoamiResponse, WhoamiError&gt;&gt; WhoamiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +445,36 @@ catch (ApiException<CreateCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Comments.CreateCommentAsResult(new CreateCommentRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+    Body = new RecordIdCommentsRequest { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Comment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +493,8 @@ catch (ApiException<CreateCommentError> ex)
 **OnSuccess**: <code>[Comment](src/Airtable/Models/Comment.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateCommentError](src/Airtable/Errors/CreateCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Comment, CreateCommentError&gt;&gt; CreateCommentAsResult(CreateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -399,6 +549,36 @@ catch (ApiException<DeleteCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Comments.DeleteCommentAsResult(new DeleteCommentRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+    CommentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordIdCommentsCommentIdResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -417,6 +597,8 @@ catch (ApiException<DeleteCommentError> ex)
 **OnSuccess**: <code>[RecordIdCommentsCommentIdResponse](src/Airtable/Models/RecordIdCommentsCommentIdResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[DeleteCommentError](src/Airtable/Errors/DeleteCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordIdCommentsCommentIdResponse, DeleteCommentError&gt;&gt; DeleteCommentAsResult(DeleteCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -470,6 +652,35 @@ catch (ApiException<ListCommentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Comments.ListCommentsAsResult(new ListCommentsRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommentList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -488,6 +699,8 @@ catch (ApiException<ListCommentsError> ex)
 **OnSuccess**: <code>[CommentList](src/Airtable/Models/CommentList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListCommentsError](src/Airtable/Errors/ListCommentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommentList, ListCommentsError&gt;&gt; ListCommentsAsResult(ListCommentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -543,6 +756,37 @@ catch (ApiException<UpdateCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Comments.UpdateCommentAsResult(new UpdateCommentRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+    CommentId = "some example string",
+    Body = new RecordIdCommentsCommentIdRequest { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Comment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -561,6 +805,8 @@ catch (ApiException<UpdateCommentError> ex)
 **OnSuccess**: <code>[Comment](src/Airtable/Models/Comment.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateCommentError](src/Airtable/Errors/UpdateCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Comment, UpdateCommentError&gt;&gt; UpdateCommentAsResult(UpdateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -618,6 +864,35 @@ catch (ApiException<CreateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.CreateFieldAsResult(new CreateFieldOperationRequest
+{
+    BaseId = "some example string",
+    TableId = "some example string",
+    Body = new CreateFieldRequest { Name = "some example string", Type = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldSchema
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -636,6 +911,8 @@ catch (ApiException<CreateFieldError> ex)
 **OnSuccess**: <code>[FieldSchema](src/Airtable/Models/FieldSchema.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateFieldError](src/Airtable/Errors/CreateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldSchema, CreateFieldError&gt;&gt; CreateFieldAsResult(CreateFieldOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -690,6 +967,36 @@ catch (ApiException<UpdateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.UpdateFieldAsResult(new UpdateFieldRequest
+{
+    BaseId = "some example string",
+    TableId = "some example string",
+    FieldId = "some example string",
+    Body = new MetaBasesTablesFieldsFieldIdRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldSchema
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -708,6 +1015,8 @@ catch (ApiException<UpdateFieldError> ex)
 **OnSuccess**: <code>[FieldSchema](src/Airtable/Models/FieldSchema.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateFieldError](src/Airtable/Errors/UpdateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldSchema, UpdateFieldError&gt;&gt; UpdateFieldAsResult(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -763,6 +1072,33 @@ catch (ApiException<CreateScimGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.CreateScimGroupAsResult(new CreateScimGroupRequest
+{
+    Body = new ScimGroupCreateRequest { Schemas = ["some example string"], DisplayName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimGroup
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -781,6 +1117,8 @@ catch (ApiException<CreateScimGroupError> ex)
 **OnSuccess**: <code>[ScimGroup](src/Airtable/Models/ScimGroup.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateScimGroupError](src/Airtable/Errors/CreateScimGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimGroup, CreateScimGroupError&gt;&gt; CreateScimGroupAsResult(CreateScimGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -828,6 +1166,29 @@ catch (ApiException<DeleteScimGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.DeleteScimGroupAsResult(new DeleteScimGroupRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -846,6 +1207,8 @@ catch (ApiException<DeleteScimGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[DeleteScimGroupError](src/Airtable/Errors/DeleteScimGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScimGroupError&gt;&gt; DeleteScimGroupAsResult(DeleteScimGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -894,6 +1257,30 @@ catch (ApiException<GetScimGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.GetScimGroupAsResult(new GetScimGroupRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimGroup
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -912,6 +1299,8 @@ catch (ApiException<GetScimGroupError> ex)
 **OnSuccess**: <code>[ScimGroup](src/Airtable/Models/ScimGroup.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[GetScimGroupError](src/Airtable/Errors/GetScimGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimGroup, GetScimGroupError&gt;&gt; GetScimGroupAsResult(GetScimGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -960,6 +1349,30 @@ catch (ApiException<ListScimGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.ListScimGroupsAsResult(new ListScimGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimGroupListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -978,6 +1391,8 @@ catch (ApiException<ListScimGroupsError> ex)
 **OnSuccess**: <code>[ScimGroupListResponse](src/Airtable/Models/ScimGroupListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListScimGroupsError](src/Airtable/Errors/ListScimGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimGroupListResponse, ListScimGroupsError&gt;&gt; ListScimGroupsAsResult(ListScimGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1030,6 +1445,34 @@ catch (ApiException<ReplaceScimGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.ReplaceScimGroupAsResult(new ReplaceScimGroupRequest
+{
+    GroupId = "some example string",
+    Body = new ScimGroupCreateRequest { Schemas = ["some example string"], DisplayName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimGroup
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1048,6 +1491,8 @@ catch (ApiException<ReplaceScimGroupError> ex)
 **OnSuccess**: <code>[ScimGroup](src/Airtable/Models/ScimGroup.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ReplaceScimGroupError](src/Airtable/Errors/ReplaceScimGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimGroup, ReplaceScimGroupError&gt;&gt; ReplaceScimGroupAsResult(ReplaceScimGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1100,6 +1545,34 @@ catch (ApiException<UpdateScimGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.UpdateScimGroupAsResult(new UpdateScimGroupRequest
+{
+    GroupId = "some example string",
+    Body = new ScimPatchRequest { Schemas = ["some example string"], Operations = [new Operation { Op = Op.Add }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimGroup
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1118,6 +1591,8 @@ catch (ApiException<UpdateScimGroupError> ex)
 **OnSuccess**: <code>[ScimGroup](src/Airtable/Models/ScimGroup.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateScimGroupError](src/Airtable/Errors/UpdateScimGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimGroup, UpdateScimGroupError&gt;&gt; UpdateScimGroupAsResult(UpdateScimGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1175,6 +1650,35 @@ catch (ApiException<CreateRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.CreateRecordsAsResult(new CreateRecordsRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    Body = new RequestModel { Records = [new RecordRequest { Fields = new Dictionary<string, JsonElement>() }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResponseModel
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1193,6 +1697,8 @@ catch (ApiException<CreateRecordsError> ex)
 **OnSuccess**: <code>[ResponseModel](src/Airtable/Models/ResponseModel.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateRecordsError](src/Airtable/Errors/CreateRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResponseModel, CreateRecordsError&gt;&gt; CreateRecordsAsResult(CreateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1246,6 +1752,35 @@ catch (ApiException<DeleteRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.DeleteRecordAsResult(new DeleteRecordRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDeleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1264,6 +1799,8 @@ catch (ApiException<DeleteRecordError> ex)
 **OnSuccess**: <code>[RecordDeleted](src/Airtable/Models/RecordDeleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[DeleteRecordError](src/Airtable/Errors/DeleteRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDeleted, DeleteRecordError&gt;&gt; DeleteRecordAsResult(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1317,6 +1854,35 @@ catch (ApiException<GetRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetRecordAsResult(new GetRecordRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Record
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1335,6 +1901,8 @@ catch (ApiException<GetRecordError> ex)
 **OnSuccess**: <code>[Record](src/Airtable/Models/Record.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[GetRecordError](src/Airtable/Errors/GetRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Record, GetRecordError&gt;&gt; GetRecordAsResult(GetRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1387,6 +1955,34 @@ catch (ApiException<ListRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.ListRecordsAsResult(new ListRecordsRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1405,6 +2001,8 @@ catch (ApiException<ListRecordsError> ex)
 **OnSuccess**: <code>[RecordList](src/Airtable/Models/RecordList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListRecordsError](src/Airtable/Errors/ListRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordList, ListRecordsError&gt;&gt; ListRecordsAsResult(ListRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1459,6 +2057,36 @@ catch (ApiException<ReplaceRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.ReplaceRecordAsResult(new ReplaceRecordRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+    Body = new RecordIdRequestReplaceRecord { Fields = new Dictionary<string, JsonElement>() },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Record
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1477,6 +2105,8 @@ catch (ApiException<ReplaceRecordError> ex)
 **OnSuccess**: <code>[Record](src/Airtable/Models/Record.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ReplaceRecordError](src/Airtable/Errors/ReplaceRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Record, ReplaceRecordError&gt;&gt; ReplaceRecordAsResult(ReplaceRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1531,6 +2161,36 @@ catch (ApiException<UpdateRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.UpdateRecordAsResult(new UpdateRecordRequest
+{
+    BaseId = "some example string",
+    TableIdOrName = "some example string",
+    RecordId = "some example string",
+    Body = new RecordIdRequest { Fields = new Dictionary<string, JsonElement>() },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Record
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1549,6 +2209,8 @@ catch (ApiException<UpdateRecordError> ex)
 **OnSuccess**: <code>[Record](src/Airtable/Models/Record.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateRecordError](src/Airtable/Errors/UpdateRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Record, UpdateRecordError&gt;&gt; UpdateRecordAsResult(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1609,6 +2271,38 @@ catch (ApiException<CreateTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tables.CreateTableAsResult(new CreateTableOperationRequest
+{
+    BaseId = "some example string",
+    Body = new CreateTableRequest
+    {
+        Name = "some example string",
+        Fields = [new CreateFieldRequest { Name = "some example string", Type = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TableSchema
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1627,6 +2321,8 @@ catch (ApiException<CreateTableError> ex)
 **OnSuccess**: <code>[TableSchema](src/Airtable/Models/TableSchema.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateTableError](src/Airtable/Errors/CreateTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TableSchema, CreateTableError&gt;&gt; CreateTableAsResult(CreateTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1680,6 +2376,35 @@ catch (ApiException<UpdateTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tables.UpdateTableAsResult(new UpdateTableRequest
+{
+    BaseId = "some example string",
+    TableId = "some example string",
+    Body = new MetaBasesTablesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TableSchema
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1698,6 +2423,8 @@ catch (ApiException<UpdateTableError> ex)
 **OnSuccess**: <code>[TableSchema](src/Airtable/Models/TableSchema.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateTableError](src/Airtable/Errors/UpdateTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TableSchema, UpdateTableError&gt;&gt; UpdateTableAsResult(UpdateTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1753,6 +2480,33 @@ catch (ApiException<CreateScimUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.CreateScimUserAsResult(new CreateScimUserRequest
+{
+    Body = new ScimUserCreateRequest { Schemas = ["some example string"], UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimUser
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1771,6 +2525,8 @@ catch (ApiException<CreateScimUserError> ex)
 **OnSuccess**: <code>[ScimUser](src/Airtable/Models/ScimUser.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateScimUserError](src/Airtable/Errors/CreateScimUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimUser, CreateScimUserError&gt;&gt; CreateScimUserAsResult(CreateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1818,6 +2574,26 @@ catch (ApiException<DeleteScimUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.DeleteScimUserAsResult(new DeleteScimUserRequest { UserId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1836,6 +2612,8 @@ catch (ApiException<DeleteScimUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[DeleteScimUserError](src/Airtable/Errors/DeleteScimUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScimUserError&gt;&gt; DeleteScimUserAsResult(DeleteScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1884,6 +2662,30 @@ catch (ApiException<GetScimUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.GetScimUserAsResult(new GetScimUserRequest { UserId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimUser
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1902,6 +2704,8 @@ catch (ApiException<GetScimUserError> ex)
 **OnSuccess**: <code>[ScimUser](src/Airtable/Models/ScimUser.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[GetScimUserError](src/Airtable/Errors/GetScimUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimUser, GetScimUserError&gt;&gt; GetScimUserAsResult(GetScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1950,6 +2754,30 @@ catch (ApiException<ListScimUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.ListScimUsersAsResult(new ListScimUsersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimUserListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1968,6 +2796,8 @@ catch (ApiException<ListScimUsersError> ex)
 **OnSuccess**: <code>[ScimUserListResponse](src/Airtable/Models/ScimUserListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListScimUsersError](src/Airtable/Errors/ListScimUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimUserListResponse, ListScimUsersError&gt;&gt; ListScimUsersAsResult(ListScimUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2020,6 +2850,34 @@ catch (ApiException<ReplaceScimUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.ReplaceScimUserAsResult(new ReplaceScimUserRequest
+{
+    UserId = "some example string",
+    Body = new ScimUserCreateRequest { Schemas = ["some example string"], UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimUser
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2038,6 +2896,8 @@ catch (ApiException<ReplaceScimUserError> ex)
 **OnSuccess**: <code>[ScimUser](src/Airtable/Models/ScimUser.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ReplaceScimUserError](src/Airtable/Errors/ReplaceScimUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimUser, ReplaceScimUserError&gt;&gt; ReplaceScimUserAsResult(ReplaceScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2090,6 +2950,34 @@ catch (ApiException<UpdateScimUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.UpdateScimUserAsResult(new UpdateScimUserRequest
+{
+    UserId = "some example string",
+    Body = new ScimPatchRequest { Schemas = ["some example string"], Operations = [new Operation { Op = Op.Add }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScimUser
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScimError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScimError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2108,6 +2996,8 @@ catch (ApiException<UpdateScimUserError> ex)
 **OnSuccess**: <code>[ScimUser](src/Airtable/Models/ScimUser.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[UpdateScimUserError](src/Airtable/Errors/UpdateScimUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScimUser, UpdateScimUserError&gt;&gt; UpdateScimUserAsResult(UpdateScimUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2164,6 +3054,34 @@ catch (ApiException<CreateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.CreateWebhookAsResult(new CreateWebhookRequest
+{
+    BaseId = "some example string",
+    Body = new WebhookCreateRequest { NotificationUrl = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookCreateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2182,6 +3100,8 @@ catch (ApiException<CreateWebhookError> ex)
 **OnSuccess**: <code>[WebhookCreateResponse](src/Airtable/Models/WebhookCreateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookError](src/Airtable/Errors/CreateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookCreateResponse, CreateWebhookError&gt;&gt; CreateWebhookAsResult(CreateWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2234,6 +3154,34 @@ catch (ApiException<DeleteWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.DeleteWebhookAsResult(new DeleteWebhookRequest
+{
+    BaseId = "some example string",
+    WebhookId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2252,6 +3200,8 @@ catch (ApiException<DeleteWebhookError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookError](src/Airtable/Errors/DeleteWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWebhookError&gt;&gt; DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2304,6 +3254,34 @@ catch (ApiException<ListWebhookPayloadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhookPayloadsAsResult(new ListWebhookPayloadsRequest
+{
+    BaseId = "some example string",
+    WebhookId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookPayloadList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2322,6 +3300,8 @@ catch (ApiException<ListWebhookPayloadsError> ex)
 **OnSuccess**: <code>[WebhookPayloadList](src/Airtable/Models/WebhookPayloadList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListWebhookPayloadsError](src/Airtable/Errors/ListWebhookPayloadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookPayloadList, ListWebhookPayloadsError&gt;&gt; ListWebhookPayloadsAsResult(ListWebhookPayloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2370,6 +3350,30 @@ catch (ApiException<ListWebhooksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhooksAsResult(new ListWebhooksRequest { BaseId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BasesWebhooksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2388,6 +3392,8 @@ catch (ApiException<ListWebhooksError> ex)
 **OnSuccess**: <code>[BasesWebhooksResponse](src/Airtable/Models/BasesWebhooksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[ListWebhooksError](src/Airtable/Errors/ListWebhooksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BasesWebhooksResponse, ListWebhooksError&gt;&gt; ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2440,6 +3446,34 @@ catch (ApiException<RefreshWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.RefreshWebhookAsResult(new RefreshWebhookRequest
+{
+    BaseId = "some example string",
+    WebhookId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BasesWebhooksRefreshResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2458,6 +3492,8 @@ catch (ApiException<RefreshWebhookError> ex)
 **OnSuccess**: <code>[BasesWebhooksRefreshResponse](src/Airtable/Models/BasesWebhooksRefreshResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Airtable/Core/Exceptions/ApiException.cs)&lt;[RefreshWebhookError](src/Airtable/Errors/RefreshWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BasesWebhooksRefreshResponse, RefreshWebhookError&gt;&gt; RefreshWebhookAsResult(RefreshWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

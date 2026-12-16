@@ -57,6 +57,32 @@ public sealed class Users
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a SCIM User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimUser"/> of <see cref="CreateScimUserError"/> instance.</returns>
+    /// <remarks>
+    /// Provisions a new user in Airtable through the SCIM protocol. The user will be added to the enterprise account. SSO must be configured as Airtable does not allow setting passwords through SCIM.
+    /// </remarks>
+    public Task<ApiResult<ScimUser, CreateScimUserError>> CreateScimUserAsResult(CreateScimUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Users"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimUser>(),
+            CreateScimUserError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Delete a SCIM User
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -84,6 +110,32 @@ public sealed class Users
             cancellationToken);
 
     /// <summary>
+    /// Airtable Delete a SCIM User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteScimUserError"/> instance.</returns>
+    /// <remarks>
+    /// Permanently deletes a SCIM user resource from the enterprise account. The user will lose access to all Airtable resources associated with the enterprise.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteScimUserError>> DeleteScimUserAsResult(DeleteScimUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
+            [new TemplateParam("userId", request.UserId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteScimUserError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Get a SCIM User
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +150,32 @@ public sealed class Users
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
+            [new TemplateParam("userId", request.UserId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ScimUser>(),
+            GetScimUserError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Get a SCIM User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimUser"/> of <see cref="GetScimUserError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a single SCIM user resource by its unique identifier. Returns the complete user profile including name, email, and active status.
+    /// </remarks>
+    public Task<ApiResult<ScimUser, GetScimUserError>> GetScimUserAsResult(GetScimUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
             [new TemplateParam("userId", request.UserId)],
             [],
@@ -142,6 +220,36 @@ public sealed class Users
             cancellationToken);
 
     /// <summary>
+    /// Airtable List SCIM Users
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimUserListResponse"/> of <see cref="ListScimUsersError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a paginated list of SCIM user resources. Supports filtering by user attributes and pagination using startIndex and count parameters per the SCIM 2.0 specification.
+    /// </remarks>
+    public Task<ApiResult<ScimUserListResponse, ListScimUsersError>> ListScimUsersAsResult(ListScimUsersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Users"),
+            [],
+            [
+                new Param("filter", request.Filter),
+                new Param("startIndex", request.StartIndex),
+                new Param("count", request.Count),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ScimUserListResponse>(),
+            ListScimUsersError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Replace a SCIM User
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -169,6 +277,32 @@ public sealed class Users
             cancellationToken);
 
     /// <summary>
+    /// Airtable Replace a SCIM User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimUser"/> of <see cref="ReplaceScimUserError"/> instance.</returns>
+    /// <remarks>
+    /// Replaces a SCIM user resource entirely. All attributes are overwritten with the values in the request body. This is a full replacement, not a partial update.
+    /// </remarks>
+    public Task<ApiResult<ScimUser, ReplaceScimUserError>> ReplaceScimUserAsResult(ReplaceScimUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
+            [new TemplateParam("userId", request.UserId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimUser>(),
+            ReplaceScimUserError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Update a SCIM User (partial)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -183,6 +317,32 @@ public sealed class Users
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
+            [new TemplateParam("userId", request.UserId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ScimUser>(),
+            UpdateScimUserError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Update a SCIM User (partial)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ScimUser"/> of <see cref="UpdateScimUserError"/> instance.</returns>
+    /// <remarks>
+    /// Partially updates a SCIM user resource using SCIM PATCH operations. Supports add, replace, and remove operations on user attributes. Commonly used to activate or deactivate users.
+    /// </remarks>
+    public Task<ApiResult<ScimUser, UpdateScimUserError>> UpdateScimUserAsResult(UpdateScimUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAirtableScimGroupsApi("/Users/{userId}"),
             [new TemplateParam("userId", request.UserId)],
             [],

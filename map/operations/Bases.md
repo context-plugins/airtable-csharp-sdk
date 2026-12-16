@@ -12,6 +12,7 @@ Accessor: `client.Bases` · Source: `src/Airtable/Api/Bases.cs` · 4 operations
 - **Signature**: `CreateBase(CreateBaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `BaseSchema`
+- **Result**: `Task<ApiResult<BaseSchema, CreateBaseError>> CreateBaseAsResult(CreateBaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Bases` · Source: `src/Airtable/Api/Bases.cs` · 4 operations
   - required: `BaseId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `MetaBasesTablesResponse`
+- **Result**: `Task<ApiResult<MetaBasesTablesResponse, GetBaseSchemaError>> GetBaseSchemaAsResult(GetBaseSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBaseSchemaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Bases` · Source: `src/Airtable/Api/Bases.cs` · 4 operations
 - **Signature**: `ListBases(ListBasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `offset` ← `Offset`
 - **Returns**: `BaseList`
+- **Result**: `Task<ApiResult<BaseList, ListBasesError>> ListBasesAsResult(ListBasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Bases` · Source: `src/Airtable/Api/Bases.cs` · 4 operations
 - **Auth**: `options.BearerAuth`
 - **Signature**: `Whoami(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MetaWhoamiResponse`
+- **Result**: `Task<ApiResult<MetaWhoamiResponse, WhoamiError>> WhoamiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<WhoamiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

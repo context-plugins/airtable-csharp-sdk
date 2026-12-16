@@ -57,6 +57,32 @@ public sealed class Bases
             cancellationToken);
 
     /// <summary>
+    /// Airtable Create a New Base
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BaseSchema"/> of <see cref="CreateBaseError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new base in the specified workspace. The request must include the workspace ID, base name, and at least one table definition with fields. Returns the newly created base with its schema.
+    /// </remarks>
+    public Task<ApiResult<BaseSchema, CreateBaseError>> CreateBaseAsResult(CreateBaseOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/meta/bases"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BaseSchema>(),
+            CreateBaseError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Get Base Schema
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,32 @@ public sealed class Bases
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/meta/bases/{baseId}/tables"),
+            [new TemplateParam("baseId", request.BaseId)],
+            [new Param("include", request.Include)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MetaBasesTablesResponse>(),
+            GetBaseSchemaError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Get Base Schema
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MetaBasesTablesResponse"/> of <see cref="GetBaseSchemaError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the schema of the specified base, including all tables, their fields (with type and configuration), and views. This endpoint provides a complete structural overview of the base.
+    /// </remarks>
+    public Task<ApiResult<MetaBasesTablesResponse, GetBaseSchemaError>> GetBaseSchemaAsResult(GetBaseSchemaRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/meta/bases/{baseId}/tables"),
             [new TemplateParam("baseId", request.BaseId)],
             [new Param("include", request.Include)],
@@ -111,6 +163,32 @@ public sealed class Bases
             cancellationToken);
 
     /// <summary>
+    /// Airtable List All Bases
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BaseList"/> of <see cref="ListBasesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a paginated list of all bases that the authenticated user has access to. Each base includes its ID, name, and permission level. Use the offset parameter from the response to paginate through all available bases.
+    /// </remarks>
+    public Task<ApiResult<BaseList, ListBasesError>> ListBasesAsResult(ListBasesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/meta/bases"),
+            [],
+            [new Param("offset", request.Offset)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BaseList>(),
+            ListBasesError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Airtable Get Current User and Scopes
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -123,6 +201,30 @@ public sealed class Bases
     public Task<MetaWhoamiResponse> Whoami(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/meta/whoami"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MetaWhoamiResponse>(),
+            WhoamiError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Airtable Get Current User and Scopes
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MetaWhoamiResponse"/> of <see cref="WhoamiError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the ID and scopes of the currently authenticated user or service account. Useful for verifying authentication and checking available permissions.
+    /// </remarks>
+    public Task<ApiResult<MetaWhoamiResponse, WhoamiError>> WhoamiAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/meta/whoami"),
             [],
             [],
